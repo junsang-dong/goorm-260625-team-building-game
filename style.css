@@ -1,0 +1,406 @@
+@import url("https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap");
+
+:root {
+  --sky: #9ed8ff;
+  --grass: #9fd878;
+  --tree: #72b05b;
+  --bucket: #b97c4b;
+  --card: #fff9ed;
+  --accent: #ffb84d;
+  --ink: #2f4038;
+  --error: #d45d5d;
+  --ok: #4a9953;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(to bottom, #cbecff, #f5ffea);
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 20px 26px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-family: "MedievalSharp", "Comic Sans MS", "Trebuchet MS", cursive;
+  letter-spacing: 0.02em;
+}
+
+.app-header p {
+  margin: 8px 0 0;
+  opacity: 0.9;
+}
+
+.team-build-panel {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.team-build-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.control-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-stage {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(39, 80, 47, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-image: url("./assets/images/BGFantasyForest.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.sky-area {
+  position: relative;
+  min-height: 360px;
+  background: transparent;
+}
+
+.sky-decor {
+  position: absolute;
+  pointer-events: none;
+  animation: drift 16s linear infinite;
+}
+
+.cloud {
+  width: 180px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 50px;
+  filter: blur(0.4px);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+}
+
+.cloud::before {
+  width: 80px;
+  height: 64px;
+  left: 20px;
+  top: -24px;
+}
+
+.cloud::after {
+  width: 96px;
+  height: 72px;
+  right: 18px;
+  top: -20px;
+}
+
+.cloud-a {
+  top: 52px;
+  left: -30px;
+}
+
+.cloud-b {
+  top: 110px;
+  right: -20px;
+  animation-duration: 20s;
+}
+
+.bird {
+  font-size: 1.4rem;
+  opacity: 0.7;
+}
+
+.bird-a {
+  top: 80px;
+  left: 22%;
+}
+
+.bird-b {
+  top: 45px;
+  left: 72%;
+  animation-duration: 12s;
+}
+
+.falling-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.status-pill {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.grass-area {
+  min-height: 320px;
+  background: transparent;
+  border-top: 2px dashed rgba(255, 255, 255, 0.7);
+  padding: 20px;
+}
+
+.bucket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+}
+
+.bucket-card {
+  background: linear-gradient(180deg, #d49a67, var(--bucket));
+  border-radius: 20px 20px 26px 26px;
+  padding: 14px;
+  border: 2px solid #a66b3d;
+  box-shadow: inset 0 6px 10px rgba(255, 255, 255, 0.2), 0 10px 16px rgba(53, 38, 17, 0.2);
+  color: #fff8ef;
+  cursor: pointer;
+  min-height: 250px;
+}
+
+.bucket-title {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.bucket-count {
+  margin: 0 0 12px;
+  opacity: 0.95;
+  font-weight: 700;
+}
+
+.bucket-list {
+  margin: 0;
+  padding-left: 16px;
+  max-height: 170px;
+  overflow: hidden;
+}
+
+.bucket-list li {
+  margin-bottom: 4px;
+}
+
+.control-panel {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.input-label,
+label {
+  font-weight: 700;
+}
+
+input[type="file"],
+select,
+button {
+  border-radius: 12px;
+  border: 1px solid #d3dccf;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+
+button {
+  cursor: pointer;
+  background: #fff;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: #e6a03c;
+  color: #55340d;
+  font-weight: 700;
+}
+
+#buildTeamsBtn {
+  padding: 11px 17px;
+  font-size: 1.33rem;
+  border-radius: 16px;
+  min-width: 119px;
+  background: linear-gradient(180deg, #1f5a3d 0%, #113523 100%);
+  border-color: #0f2d1e;
+  color: #ffffff;
+}
+
+button.danger {
+  background: #ffe7e7;
+  border-color: #ffc4c4;
+  color: #8e3737;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.warning-box {
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: #f8fff1;
+  border: 1px solid #d6ebca;
+  min-height: 40px;
+  white-space: pre-wrap;
+}
+
+.warning-box.error {
+  background: #fff1f1;
+  border-color: #f0b9b9;
+  color: var(--error);
+}
+
+.warning-box.ok {
+  border-color: #b9dfba;
+  color: var(--ok);
+}
+
+.project-footer {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: transparent;
+  border: none;
+  font-size: 0.9rem;
+}
+
+.project-footer p {
+  margin: 4px 0;
+}
+
+.project-footer a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.fall-card {
+  position: absolute;
+  width: 136px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid #f0e2c9;
+  box-shadow: 0 14px 18px rgba(108, 84, 57, 0.22);
+  padding: 10px 10px 12px;
+  text-align: center;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.fall-card .emoji {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.modal-panel {
+  position: relative;
+  max-width: 460px;
+  margin: 8vh auto;
+  background: #fffdf9;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+}
+
+#modalBody ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .team-build-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .team-build-left {
+    justify-content: flex-start;
+  }
+
+  .sky-area {
+    min-height: 280px;
+  }
+
+  .grass-area {
+    min-height: 260px;
+  }
+}

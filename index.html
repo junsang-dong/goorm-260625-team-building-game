@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forest Team Shuffle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>Forest Team Shuffle</h1>
+        <p>Let's build today's teams!</p>
+      </header>
+
+      <section class="team-build-panel" aria-label="Team Build Section">
+        <div class="team-build-left">
+          <div class="control-inline">
+            <label for="groupCount">Groups</label>
+            <select id="groupCount">
+              <option value="4">4 Teams</option>
+              <option value="5">5 Teams</option>
+              <option value="6">6 Teams</option>
+            </select>
+          </div>
+
+          <div class="control-inline">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect"></select>
+          </div>
+        </div>
+
+        <button id="buildTeamsBtn" class="primary">Build Teams</button>
+      </section>
+
+      <main class="game-stage">
+        <section class="sky-area" aria-label="Card Drop Area">
+          <div class="sky-decor cloud cloud-a"></div>
+          <div class="sky-decor cloud cloud-b"></div>
+          <div class="sky-decor bird bird-a">🕊️</div>
+          <div class="sky-decor bird bird-b">🕊️</div>
+          <div class="falling-layer" id="fallingLayer"></div>
+          <div class="status-pill" id="statusPill">Upload a roster file to start.</div>
+        </section>
+
+        <section class="grass-area">
+          <div class="bucket-grid" id="bucketGrid"></div>
+        </section>
+      </main>
+
+      <footer class="control-panel">
+        <div class="control-row">
+          <label class="input-label" for="fileInput">Upload Roster</label>
+          <input id="fileInput" type="file" accept=".txt,.csv,.md,.markdown,text/plain,text/csv,text/markdown" />
+        </div>
+
+        <div class="control-row buttons">
+          <button id="shuffleAgainBtn">Shuffle Again</button>
+          <button id="showAllBtn">View All</button>
+          <button id="copyBtn">Copy</button>
+          <button id="exportCsvBtn">Export CSV</button>
+          <button id="exportMdBtn">Export MD</button>
+          <button id="resetBtn" class="danger">Reset</button>
+        </div>
+
+        <div id="warningBox" class="warning-box" role="status" aria-live="polite"></div>
+      </footer>
+
+      <footer class="project-footer" aria-label="Project Info">
+        <p><strong>Build:</strong> <span id="buildDate"></span></p>
+        <p>
+          <strong>Developer:</strong>
+          <a href="https://nextplatform.net" target="_blank" rel="noopener noreferrer">Jay.NextPlatform</a>
+          + Cursor
+        </p>
+        <p><strong>Stack:</strong> HTML5 · CSS3 · JavaScript(ES6) · GSAP · PapaParse · Marked · LocalStorage</p>
+      </footer>
+    </div>
+
+    <div id="teamModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button id="modalCloseBtn" class="modal-close" aria-label="Close">×</button>
+        <h2 id="modalTitle">Team Details</h2>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
