@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/LogoTitle-s.png" alt="Forest Team Shuffle" width="520" />
+</p>
+
 # Forest Team Shuffle
 
 > Game-like random team building for education and workshops
